@@ -30,5 +30,13 @@ class Ledger:
             h = hashlib.sha256(h + body.encode()).digest()
             if h != head:
                 return False
-            total += bits
+            # The chained hash binds `body`, not the `bits` field next to it. Re-derive the
+            # billed bits from the hashed body so editing one without the other is detected.
+            try:
+                billed = json.loads(body)[0]
+            except (json.JSONDecodeError, IndexError, TypeError):
+                return False
+            if not isinstance(billed, int | float) or abs(billed - bits) > 1e-9:
+                return False
+            total += billed
         return h == self.head and abs(total - self.bits_in) < 1e-9
