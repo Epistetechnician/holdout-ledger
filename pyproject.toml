@@ -1,3 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holdout-ledger"
+version = "0.1.0"
+description = "Hash-chained ledger pricing holdout evidence in bits for sealed-holdout self-improvement."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Shaan Patel" }]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://shaan4d.xyz/#/research/holdout-ledger"
+Repository = "https://github.com/Epistetechnician/holdout-ledger"
+Issues = "https://github.com/Epistetechnician/holdout-ledger/issues"
+
+[tool.setuptools.packages.find]
+include = ["hl*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
