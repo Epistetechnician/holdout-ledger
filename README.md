@@ -78,7 +78,7 @@ gunzip -k results/confirmatory.jsonl.gz
 python -m hl.analyze results/confirmatory.jsonl /tmp/hl-out
 ```
 
-Compare `/tmp/hl-out` against [`results/RESULTS.md`](results/RESULTS.md).
+Compare `/tmp/hl-out/RESULTS.md` against [`results/RESULTS.md`](results/RESULTS.md).
 
 ### 3. Full confirmatory rerun & Lean proof check (~110 min on 13 cores)
 

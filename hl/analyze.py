@@ -276,6 +276,7 @@ def main(path: Path, outdir: Path):
         + ["", "## Verdicts"]
     )
     md += [f"- **{k}: {'PASS' if v else 'FAIL'}**" for k, v in sorted(H.items())]
+    outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "RESULTS.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
     figures(rows, outdir)
